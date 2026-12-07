@@ -1,0 +1,80 @@
+{
+    "name": "irnoti/laravel",
+    "description": "Official Laravel SDK for the whole irnoti platform API (all services): facade, notification channel and an Http::fake()-friendly client for SMS, OTP, email, push, voice/VoIP, AI, phonebook and more.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "irnoti",
+        "sms",
+        "otp",
+        "email",
+        "voip",
+        "push",
+        "ai",
+        "sdk",
+        "api-client",
+        "iran"
+    ],
+    "homepage": "https://github.com/irnoti/laravel-sdk",
+    "support": {
+        "issues": "https://github.com/irnoti/laravel-sdk/issues",
+        "source": "https://github.com/irnoti/laravel-sdk",
+        "docs": "https://irnoti.com/docs"
+    },
+    "authors": [
+        {
+            "name": "irnoti",
+            "email": "support@irnoti.com",
+            "homepage": "https://irnoti.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/irnoti/php-sdk"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "irnoti/sdk": "^1.0",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/http": "^10.0|^11.0|^12.0",
+        "illuminate/notifications": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.20|^9.0|^10.0",
+        "phpunit/phpunit": "^10.5|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Irnoti\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Irnoti\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Irnoti\\Laravel\\IrnotiServiceProvider"
+            ],
+            "aliases": {
+                "Irnoti": "Irnoti\\Laravel\\Facades\\Irnoti"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
