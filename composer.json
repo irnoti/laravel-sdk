@@ -29,12 +29,6 @@
             "homepage": "https://irnoti.com"
         }
     ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/irnoti/php-sdk"
-        }
-    ],
     "require": {
         "php": "^8.2",
         "irnoti/sdk": "^1.0",
