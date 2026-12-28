@@ -31,7 +31,7 @@
     ],
     "require": {
         "php": "^8.2",
-        "irnoti/sdk": "^1.0",
+        "irnoti/sdk": "^1.2",
         "illuminate/support": "^10.0|^11.0|^12.0",
         "illuminate/http": "^10.0|^11.0|^12.0",
         "illuminate/notifications": "^10.0|^11.0|^12.0"

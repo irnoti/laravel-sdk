@@ -14,9 +14,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::sms()->getMessage($id)` | `GET /sms/messages/{id}` | `sms.read` | yes | جزئیات یک پیام |
 | `Irnoti::sms()->listLines()` | `GET /sms/lines` | `sms.read` | — | خطوط من |
 | `Irnoti::sms()->scheduled()` | `GET /sms/scheduled` | `sms.read` | — | ارسال‌های زمان‌بندی‌شده و تدریجی |
-| `Irnoti::sms()->cancelBatch($id)` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دستهٔ زمان‌بندی‌شده |
+| `Irnoti::sms()->cancelBatch($id)` | `POST /sms/batches/{id}/cancel` | `sms.send` | — | لغو دسته زمان‌بندی‌شده |
 | `Irnoti::sms()->batchPause($id)` | `POST /sms/batches/{id}/pause` | `sms.send` | — | توقف ارسال تدریجی |
-| `Irnoti::sms()->batchResume($id)` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامهٔ ارسال تدریجی |
+| `Irnoti::sms()->batchResume($id)` | `POST /sms/batches/{id}/resume` | `sms.send` | — | ادامه ارسال تدریجی |
 | `Irnoti::sms()->check($id)` | `POST /sms/messages/{id}/check` | `sms.read` | — | استعلام فوری وضعیت تحویل |
 
 ## phonebook
@@ -34,7 +34,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::phonebook()->addGroupMembers($id, $params)` | `POST /phonebook/groups/{id}/members` | `phonebook.write` | — | افزودن مخاطب موجود به گروه |
 | `Irnoti::phonebook()->removeGroupMember($id, $contactId)` | `DELETE /phonebook/groups/{id}/contacts/{contactId}` | `phonebook.write` | — | خروج یک مخاطب از گروه |
 | `Irnoti::phonebook()->removeGroupMembers($id, $params)` | `POST /phonebook/groups/{id}/members/remove` | `phonebook.write` | — | خروج چند مخاطب از گروه |
-| `Irnoti::phonebook()->listContacts($params)` | `GET /phonebook/contacts` | `phonebook.read` | — | همهٔ مخاطبان |
+| `Irnoti::phonebook()->listContacts($params)` | `GET /phonebook/contacts` | `phonebook.read` | — | همه مخاطبان |
 | `Irnoti::phonebook()->createContact($params)` | `POST /phonebook/contacts` | `phonebook.write` | — | ساخت مخاطب |
 | `Irnoti::phonebook()->deleteContacts($params)` | `POST /phonebook/contacts/delete` | `phonebook.write` | — | حذف گروهی مخاطبان |
 | `Irnoti::phonebook()->updateContact($id, $params)` | `PATCH /phonebook/contacts/{id}` | `phonebook.write` | — | ویرایش مخاطب |
@@ -45,7 +45,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `Irnoti::broker()->list()` | `GET /broker/bots` | `broker.read` | — | فهرست سرویس‌ها |
-| `Irnoti::broker()->get($id)` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهدهٔ یک ربات |
+| `Irnoti::broker()->get($id)` | `GET /broker/bots/{id}` | `broker.read` | — | مشاهده یک ربات |
 | `Irnoti::broker()->create($params)` | `POST /broker/bots` | `broker.write` | — | ثبت سرویس |
 | `Irnoti::broker()->rename($id, $params)` | `PATCH /broker/bots/{id}` | `broker.write` | — | ویرایش نام |
 | `Irnoti::broker()->replaceToken($id, $params)` | `PUT /broker/bots/{id}/token` | `broker.write` | — | تعویض توکن |
@@ -89,10 +89,10 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::email()->report($params)` | `GET /email/report` | `email.read` | — | گزارش مصرف و کیفیت ارسال |
 | `Irnoti::email()->outboundCsv($params)` | `GET /email/outbound.csv` | `email.read` | — | خروجی CSV ارسال‌ها |
 | `Irnoti::email()->counts($params)` | `GET /email/counts` | `email.read` | — | تعداد خوانده‌نشده‌ها |
-| `Irnoti::email()->thread($threadId)` | `GET /email/threads/{threadId}` | `email.read` | — | رشتهٔ گفتگو |
+| `Irnoti::email()->thread($threadId)` | `GET /email/threads/{threadId}` | `email.read` | — | رشته گفتگو |
 | `Irnoti::email()->check($params)` | `POST /email/check` | `email.send` | — | اسپم‌سنج پیش از ارسال |
 | `Irnoti::email()->checkSender($id)` | `POST /email/messages/{id}/check-sender` | `email.read` | — | بررسی اصالت فرستنده |
-| `Irnoti::email()->saveDraft($params)` | `POST /email/drafts` | `email.manage` | — | ذخیرهٔ پیش‌نویس |
+| `Irnoti::email()->saveDraft($params)` | `POST /email/drafts` | `email.manage` | — | ذخیره پیش‌نویس |
 | `Irnoti::email()->emptyFolder($params)` | `POST /email/messages/empty` | `email.manage` | — | خالی‌کردن سطل زباله یا هرزنامه |
 | `Irnoti::email()->sync($params)` | `POST /email/sync` | `email.read` | — | همگام‌سازی فوری صندوق |
 | `Irnoti::email()->listMailboxes()` | `GET /email/mailboxes` | `email.read` | — | فهرست صندوق‌ها |
@@ -141,7 +141,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `Irnoti::tts()->getSay($params)` | `GET /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (GET) |
 | `Irnoti::tts()->sayPost($params)` | `POST /tts/say` | `tts.say` | yes | تبدیل متن به گفتار (POST) |
-| `Irnoti::tts()->info()` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفهٔ TTS |
+| `Irnoti::tts()->info()` | `GET /public/tts/info` | — | — | صداها، قالب‌ها و تعرفه TTS |
 
 ## ai
 
@@ -179,16 +179,16 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::verify()->get($id)` | `GET /verify/sessions/{id}` | `verify.read` | — | وضعیت یک نشست |
 | `Irnoti::verify()->cancel($id)` | `POST /verify/sessions/{id}/cancel` | `verify.send` | — | لغو نشست |
 | `Irnoti::verify()->stats()` | `GET /verify/stats` | `verify.read` | — | آمار تأیید |
-| `Irnoti::verify()->publicInfo($token)` | `GET /verify/{token}` | — | — | اطلاعات صفحهٔ تأیید |
+| `Irnoti::verify()->publicInfo($token)` | `GET /verify/{token}` | — | — | اطلاعات صفحه تأیید |
 | `Irnoti::verify()->publicConfirm($token, $params)` | `POST /verify/{token}/confirm` | — | — | تأیید نشست با کاربر |
-| `Irnoti::verify()->publicResend($token)` | `POST /verify/{token}/resend` | — | — | ارسال دوبارهٔ کد |
+| `Irnoti::verify()->publicResend($token)` | `POST /verify/{token}/resend` | — | — | ارسال دوباره کد |
 
 ## services
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `Irnoti::services()->availability()` | `GET /services/availability` | `sms.read` | — | سرویس‌های فعال |
-| `Irnoti::services()->prices()` | `GET /services/prices` | `sms.read` | — | تعرفهٔ سرویس‌ها |
+| `Irnoti::services()->prices()` | `GET /services/prices` | `sms.read` | — | تعرفه سرویس‌ها |
 | `Irnoti::services()->intlRates()` | `GET /services/international/rates` | `sms.read` | — | نرخ پیامک بین‌المللی |
 | `Irnoti::services()->voicefiles()` | `GET /services/voicefile/files` | `sms.read` | — | پیام‌های صوتی آماده |
 | `Irnoti::services()->smartApps()` | `GET /services/smart/apps` | `sms.read` | — | اپ‌های اعلان برای ارسال هوشمند |
@@ -205,9 +205,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `Irnoti::voip()->price()` | `GET /voip/price` | `sms.read` | — | تعرفهٔ تماس |
+| `Irnoti::voip()->price()` | `GET /voip/price` | `sms.read` | — | تعرفه تماس |
 | `Irnoti::voip()->call($params)` | `POST /voip/calls` | `sms.send` | — | برقراری تماس (Click-to-Call) |
-| `Irnoti::voip()->calls($params)` | `GET /voip/calls` | `sms.read` | — | تاریخچهٔ تماس‌ها |
+| `Irnoti::voip()->calls($params)` | `GET /voip/calls` | `sms.read` | — | تاریخچه تماس‌ها |
 | `Irnoti::voip()->otp()` | `POST /voip/otp` | `sms.send` | — | کد تأیید صوتی |
 | `Irnoti::voip()->live()` | `GET /voip/live` | `sms.read` | — | تماس‌های زنده |
 
@@ -217,7 +217,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `Irnoti::linkTracker()->send($params)` | `POST /link-tracker/send` | `sms.send` | — | ارسال با لینک کوتاه ردیابی‌شده |
 | `Irnoti::linkTracker()->holdouts()` | `GET /link-tracker/holdouts` | `sms.read` | — | آزمون‌های در انتظار تصمیم |
-| `Irnoti::linkTracker()->holdoutNow($id)` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برندهٔ آزمون |
+| `Irnoti::linkTracker()->holdoutNow($id)` | `POST /link-tracker/holdouts/{id}/send-now` | `sms.send` | — | تعیین فوری برنده آزمون |
 | `Irnoti::linkTracker()->campaigns()` | `GET /link-tracker/campaigns` | `sms.read` | — | کمپین‌های لینک‌دار |
 | `Irnoti::linkTracker()->campaign($batchId)` | `GET /link-tracker/campaigns/{batchId}` | `sms.read` | — | گزارش کمپین لینک‌دار |
 
@@ -227,7 +227,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `Irnoti::numberBanks()->list()` | `GET /number-banks` | `sms.read` | — | فهرست بانک‌های شماره |
 | `Irnoti::numberBanks()->facets($id)` | `GET /number-banks/{id}/facets` | `sms.read` | — | فیلترهای بانک |
-| `Irnoti::numberBanks()->quote($params)` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینهٔ ارسال از بانک |
+| `Irnoti::numberBanks()->quote($params)` | `POST /number-banks/quote` | `sms.read` | — | برآورد هزینه ارسال از بانک |
 | `Irnoti::numberBanks()->send($params)` | `POST /number-banks/send` | `sms.send` | — | ارسال به شماره‌های بانک |
 
 ## projectSms
@@ -236,9 +236,9 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `Irnoti::projectSms()->send($params)` | `POST /project-sms/send` | `project.sms.send` | — | ارسال پیامک پروژه |
 | `Irnoti::projectSms()->pattern($params)` | `POST /project-sms/pattern` | `project.sms.send` | — | ارسال پترن پروژه |
-| `Irnoti::projectSms()->quote($params)` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینهٔ پیامک پروژه |
+| `Irnoti::projectSms()->quote($params)` | `POST /project-sms/quote` | `project.sms.read` | — | برآورد هزینه پیامک پروژه |
 | `Irnoti::projectSms()->messages($params)` | `GET /project-sms/messages` | `project.sms.read` | — | پیام‌های پروژه |
-| `Irnoti::projectSms()->usage($params)` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بستهٔ پروژه |
+| `Irnoti::projectSms()->usage($params)` | `GET /project-sms/usage` | `project.sms.read` | — | مصرف بسته پروژه |
 
 ## bots
 
@@ -264,7 +264,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::push()->getApp($id)` | `GET /sdk-apps/{id}` | `broker.read` | — | جزئیات اپ پوش |
 | `Irnoti::push()->createApp($params)` | `POST /sdk-apps` | `broker.write` | — | ساخت اپ پوش |
 | `Irnoti::push()->updateApp($id, $params)` | `PATCH /sdk-apps/{id}` | `broker.write` | — | ویرایش اپ پوش |
-| `Irnoti::push()->appCredential($id, $params)` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامهٔ Firebase |
+| `Irnoti::push()->appCredential($id, $params)` | `PUT /sdk-apps/{id}/credential` | `broker.write` | — | جایگزینی اعتبارنامه Firebase |
 | `Irnoti::push()->rotateApp($id)` | `POST /sdk-apps/{id}/rotate-key` | `broker.write` | — | چرخش کلید عمومی |
 | `Irnoti::push()->moveApp($id, $params)` | `POST /sdk-apps/{id}/move` | `broker.write` | — | انتقال اپ به پروژه |
 | `Irnoti::push()->deleteApp($id)` | `DELETE /sdk-apps/{id}` | `broker.write` | — | حذف اپ پوش |
@@ -368,7 +368,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | `Irnoti::voipCampaign()->cancel($id)` | `POST /voip/campaigns/{id}/cancel` | `sms.send` | — | لغو کمپین |
 | `Irnoti::voipCampaign()->createVoiceConfirm($params)` | `POST /voice-confirm` | `sms.send` | — | تأیید تلفنی |
 | `Irnoti::voipCampaign()->listVoiceConfirm()` | `GET /voice-confirm` | `sms.read` | — | فهرست تأییدهای تلفنی |
-| `Irnoti::voipCampaign()->getVoiceConfirm($id)` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجهٔ تأیید تلفنی |
+| `Irnoti::voipCampaign()->getVoiceConfirm($id)` | `GET /voice-confirm/{id}` | `sms.read` | — | نتیجه تأیید تلفنی |
 | `Irnoti::voipCampaign()->otpVoices()` | `GET /voip/otp-voices` | `sms.read` | — | صداهای کد تأیید صوتی |
 
 ## voipRecords
@@ -385,13 +385,13 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
-| `Irnoti::voipReports()->summary($params)` | `GET /voip/reports/summary` | `sms.read` | — | خلاصهٔ تماس‌ها |
+| `Irnoti::voipReports()->summary($params)` | `GET /voip/reports/summary` | `sms.read` | — | خلاصه تماس‌ها |
 | `Irnoti::voipReports()->calls($params)` | `GET /voip/reports/calls` | `sms.read` | — | گزارش تماس‌ها |
 | `Irnoti::voipReports()->csv($params)` | `GET /voip/reports/calls.csv` | `sms.read` | — | خروجی CSV تماس‌ها |
 | `Irnoti::voipReports()->listBlock()` | `GET /voip/blocklist` | `sms.read` | — | فهرست مسدودی |
 | `Irnoti::voipReports()->addBlock($params)` | `POST /voip/blocklist` | `sms.send` | — | مسدود کردن شماره |
 | `Irnoti::voipReports()->removeBlock($id)` | `DELETE /voip/blocklist/{id}` | `sms.send` | — | رفع مسدودی |
-| `Irnoti::voipReports()->pricingMine()` | `GET /voip/pricing` | `sms.read` | — | تعرفهٔ VoIP حساب من |
+| `Irnoti::voipReports()->pricingMine()` | `GET /voip/pricing` | `sms.read` | — | تعرفه VoIP حساب من |
 
 ## voipFlow
 
@@ -399,7 +399,7 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 |---|---|---|---|---|
 | `Irnoti::voipFlow()->list()` | `GET /voip/flows` | `sms.read` | — | بوم‌های مسیر تماس |
 | `Irnoti::voipFlow()->get($numberId)` | `GET /voip/flows/{numberId}` | `sms.read` | — | بوم یک شماره |
-| `Irnoti::voipFlow()->save($numberId, $params)` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیرهٔ پیش‌نویس بوم |
+| `Irnoti::voipFlow()->save($numberId, $params)` | `PUT /voip/flows/{numberId}` | `sms.send` | — | ذخیره پیش‌نویس بوم |
 | `Irnoti::voipFlow()->delete($numberId)` | `DELETE /voip/flows/{numberId}` | `sms.send` | — | حذف بوم |
 | `Irnoti::voipFlow()->publish($numberId, $params)` | `POST /voip/flows/{numberId}/publish` | `sms.send` | — | انتشار بوم |
 | `Irnoti::voipFlow()->unpublish($numberId)` | `POST /voip/flows/{numberId}/unpublish` | `sms.send` | — | لغو انتشار |
@@ -427,18 +427,18 @@ Generated from the irnoti API reference. Every call is a thin wrapper over one H
 | Call | HTTP | Scope | Sandbox | What it does |
 |---|---|---|---|---|
 | `Irnoti::voipWorkspaces()->list()` | `GET /voip/workspaces` | `sms.read` | — | فهرست پروژه‌های VoIP |
-| `Irnoti::voipWorkspaces()->create($params)` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژهٔ VoIP |
-| `Irnoti::voipWorkspaces()->get($id)` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژهٔ VoIP |
-| `Irnoti::voipWorkspaces()->rename($id, $params)` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژهٔ VoIP |
-| `Irnoti::voipWorkspaces()->delete($id)` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژهٔ VoIP |
+| `Irnoti::voipWorkspaces()->create($params)` | `POST /voip/workspaces` | `sms.send` | — | ساخت پروژه VoIP |
+| `Irnoti::voipWorkspaces()->get($id)` | `GET /voip/workspaces/{id}` | `sms.read` | — | جزئیات پروژه VoIP |
+| `Irnoti::voipWorkspaces()->rename($id, $params)` | `PATCH /voip/workspaces/{id}` | `sms.send` | — | تغییر نام پروژه VoIP |
+| `Irnoti::voipWorkspaces()->delete($id)` | `DELETE /voip/workspaces/{id}` | `sms.send` | — | حذف پروژه VoIP |
 | `Irnoti::voipWorkspaces()->rotateAgent($id)` | `POST /voip/workspaces/{id}/agent/rotate` | `sms.send` | — | چرخش توکن عامل سانترال |
 | `Irnoti::voipWorkspaces()->getServer($id)` | `GET /voip/workspaces/{id}/server` | `sms.read` | — | خواندن تنظیم سرور |
-| `Irnoti::voipWorkspaces()->putServer($id, $params)` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیرهٔ تنظیم سرور |
-| `Irnoti::voipWorkspaces()->attachNumber($id, $params)` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شمارهٔ خریداری‌شده |
+| `Irnoti::voipWorkspaces()->putServer($id, $params)` | `PUT /voip/workspaces/{id}/server` | `sms.send` | — | ذخیره تنظیم سرور |
+| `Irnoti::voipWorkspaces()->attachNumber($id, $params)` | `POST /voip/workspaces/{id}/numbers` | `sms.send` | — | اتصال شماره خریداری‌شده |
 | `Irnoti::voipWorkspaces()->detachNumber($id, $numberId)` | `DELETE /voip/workspaces/{id}/numbers/{numberId}` | `sms.send` | — | جدا کردن شماره از پروژه |
 | `Irnoti::voipWorkspaces()->registerOwnNumbers($id, $params)` | `POST /voip/workspaces/{id}/own-numbers` | `sms.send` | — | ثبت شماره‌های خودتان |
 | `Irnoti::voipWorkspaces()->createTrunk($id, $params)` | `POST /voip/workspaces/{id}/trunks` | `sms.send` | — | ساخت ترانک سفارشی |
-| `Irnoti::voipWorkspaces()->trunkPlatform($id, $params)` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شمارهٔ ما |
+| `Irnoti::voipWorkspaces()->trunkPlatform($id, $params)` | `POST /voip/workspaces/{id}/trunks/platform` | `sms.send` | — | ساخت ترانک روی شماره ما |
 | `Irnoti::voipWorkspaces()->updateTrunk($id, $trunkId, $params)` | `PUT /voip/workspaces/{id}/trunks/{trunkId}` | `sms.send` | — | ویرایش ترانک |
 | `Irnoti::voipWorkspaces()->loginTrunk($id, $trunkId)` | `POST /voip/workspaces/{id}/trunks/{trunkId}/login` | `sms.send` | — | ورود ترانک |
 | `Irnoti::voipWorkspaces()->syncTrunk($id, $trunkId)` | `POST /voip/workspaces/{id}/trunks/{trunkId}/sync` | `sms.send` | — | همگام‌سازی ترانک |
