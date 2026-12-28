@@ -29,6 +29,8 @@ jobs:
       - name: Install dependencies
         run: |
           composer require "illuminate/support:${{ matrix.laravel }}" "illuminate/http:${{ matrix.laravel }}" "illuminate/notifications:${{ matrix.laravel }}" --no-interaction --no-update
+          # every Laravel 11 release now carries an advisory; it is still supported, so let CI install it
+          if [ "${{ matrix.laravel }}" = "11.*" ]; then composer config policy.advisories.block false; fi
           composer update --prefer-dist --no-interaction --no-progress
 
       - name: Run tests

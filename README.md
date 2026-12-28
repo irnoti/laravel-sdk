@@ -25,7 +25,7 @@ try {
     Irnoti::sms()->pattern(['code' => 'k3f9a2', 'to' => '09121234567', 'params' => ['code' => '4821']]); // approved OTP template
     Irnoti::email()->send(['from' => 'noreply@example.com', 'to' => 'ali@example.com', 'subject' => 'Hi', 'text' => 'Hello']);
     Irnoti::verify()->create(['to' => '09121234567']);                                               // OTP verification session
-    Irnoti::ai()->chat(['model' => 'gpt-fast', 'messages' => [['role' => 'user', 'content' => 'Hello']]]);
+    Irnoti::ai()->chat(['messages' => [['role' => 'user', 'content' => 'Hello']]]);
 } catch (IrnotiApiException $e) {
     report($e);
 }
