@@ -28,8 +28,8 @@ return [
     | Timeout and retries
     |--------------------------------------------------------------------------
     |
-    | Timeout in seconds for every call. `retries` are extra attempts for network errors / 5xx on GETs and on calls
-    | that carry an `idempotencyKey`; other calls are never repeated.
+    | Timeout in seconds for every call. `retries` are extra attempts (network errors and 5xx only for calls that are
+    | safe to repeat, and a short 429 for any call); see docs/RELIABILITY.md.
     |
     */
     'timeout' => (int) env('IRNOTI_API_TIMEOUT', 15),
