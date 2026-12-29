@@ -33,7 +33,7 @@ class IrnotiServiceProvider extends ServiceProvider
                     throw new \RuntimeException('irnoti: ' . $e->getMessage(), 0, $e);
                 }
 
-                return [$response->status(), $response->body(), ['content-type' => (string) $response->header('Content-Type')]];
+                return [$response->status(), $response->body(), ['content-type' => (string) $response->header('Content-Type'), 'retry-after' => (string) $response->header('Retry-After')]];
             };
 
             return new Client(
